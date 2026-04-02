@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026软考高项备考助手 - 信息系统项目管理师</title>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-dark: #4338CA;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --bg: #F9FAFB;
+            --card-bg: #FFFFFF;
+            --text: #1F2937;
+            --text-light: #6B7280;
+            --border: #E5E7EB;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        /* Header */
+        .header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 1.5rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .header-info { display: flex; gap: 2rem; font-size: 0.85rem; opacity: 0.9; }
+        .header-info span { display: flex; align-items: center; gap: 0.3rem; }
+        
+        /* Stats Bar */
+        .stats-bar { background: white; padding: 1rem 1.5rem; display: flex; gap: 2rem; border-bottom: 1px solid var(--border); }
+        .stat-item { text-align: center; }
+        .stat-value { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+        .stat-label { font-size: 0.75rem; color: var(--text-light); }
+        
+        /* Nav Tabs */
+        .nav-tabs { background: white; padding: 0 1.5rem; display: flex; gap: 0.5rem; border-bottom: 1px solid var(--border); overflow-x: auto; }
+        .nav-tab { padding: 1rem 1.5rem; border: none; background: none; cursor: pointer; font-size: 0.9rem; color: var(--text-light); border-bottom: 2px solid transparent; white-space: nowrap; }
+        .nav-tab:hover { color: var(--primary); }
+        .nav-tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 500; }
+        
+        /* Main Content */
+        .main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+        .section { display: none; }
+        .section.active { display: block; }
+        
+        /* Cards */
+        .card { background: var(--card-bg); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .card-title { font-size: 1.1rem; font-weight: 600; }
+        
+        /* Buttons */
+        .btn { padding: 0.5rem 1rem; border: none; border-radius: 6px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-success { background: var(--success); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-outline { background: white; border: 1px solid var(--border); color: var(--text); }
+        .btn-sm { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+        
+        /* Form Elements */
+        .form-group { margin-bottom: 1rem; }
+        .form-label { display: block; font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.3rem; }
+        .form-input, .form-select, .form-textarea { width: 100%; padding: 0.6rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem; }
+        .form-textarea { min-height: 100px; resize: vertical; }
+        
+        /* Quiz Styles */
+        .quiz-item { background: var(--card-bg); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .quiz-question { font-weight: 500; margin-bottom: 1rem; line-height: 1.7; }
+        .quiz-question .q-num { display: inline-block; background: var(--primary); color: white; width: 1.5rem; height: 1.5rem; border-radius: 50%; text-align: center; line-height: 1.5rem; font-size: 0.8rem; margin-right: 0.5rem; }
+        .quiz-options { display: flex; flex-direction: column; gap: 0.5rem; }
+        .quiz-option { padding: 0.8rem; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+        .quiz-option:hover { border-color: var(--primary); background: #EEF2FF; }
+        .quiz-option.selected { border-color: var(--primary); background: #EEF2FF; }
+        .quiz-option.correct { border-color: var(--success); background: #D1FAE5; }
+        .quiz-option.wrong { border-color: var(--danger); background: #FEE2E2; }
+        .quiz-option.disabled { pointer-events: none; opacity: 0.7; }
+        .quiz-explanation { margin-top: 1rem; padding: 1rem; background: #F3F4F6; border-radius: 8px; font-size: 0.9rem; display: none; }
+        .quiz-explanation.show { display: block; }
+        
+        /* Knowledge Areas Grid */
+        .knowledge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+        .knowledge-card { background: var(--card-bg); border-radius: 12px; padding: 1.2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); cursor: pointer; transition: all 0.2s; }
+        .knowledge-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .knowledge-card h3 { color: var(--primary); margin-bottom: 0.5rem; font-size: 1rem; }
+        .knowledge-card p { font-size: 0.85rem; color: var(--text-light); }
+        .knowledge-card .badge { display: inline-block; padding: 0.2rem 0.5rem; background: #EEF2FF; color: var(--primary); border-radius: 4px; font-size: 0.75rem; margin-top: 0.5rem; }
+        
+        /* Progress Ring */
+        .progress-ring { width: 120px; height: 120px; margin: 1rem auto; }
+        .progress-ring svg { transform: rotate(-90deg); }
+        .progress-ring circle { fill: none; stroke-width: 8; }
+        .progress-ring .bg { stroke: #E5E7EB; }
+        .progress-ring .fg { stroke: var(--primary); stroke-linecap: round; transition: stroke-dashoffset 0.5s; }
+        .progress-ring .text { transform: rotate(0deg); text-anchor: middle; dominant-baseline: middle; font-size: 1.5rem; font-weight: bold; fill: var(--text); }
+        
+        /* Modal */
+        .modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; }
+        .modal.show { display: flex; }
+        .modal-content { background: white; border-radius: 12px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; padding: 1.5rem; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-light); }
+        
+        /* Tags */
+        .tag { display: inline-block; padding: 0.2rem 0.6rem; background: #E5E7EB; border-radius: 4px; font-size: 0.75rem; margin-right: 0.3rem; margin-bottom: 0.3rem; }
+        .tag-knowledge { background: #DBEAFE; color: #1E40AF; }
+        .tag-itto { background: #F3E8FF; color: #6B21A8; }
+        .tag-formula { background: #FEF3C7; color: #92400E; }
+        
+        /* Study Plan */
+        .plan-item { display: flex; gap: 1rem; padding: 1rem; border-bottom: 1px solid var(--border); }
+        .plan-item:last-child { border-bottom: none; }
+        .plan-date { min-width: 80px; text-align: center; }
+        .plan-date .day { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+        .plan-date .month { font-size: 0.75rem; color: var(--text-light); }
+        .plan-content { flex: 1; }
+        .plan-title { font-weight: 500; margin-bottom: 0.3rem; }
+        .plan-desc { font-size: 0.85rem; color: var(--text-light); }
+        .plan-status { display: flex; align-items: center; gap: 0.5rem; }
+        
+        /* Wrong Notes */
+        .wrong-note { background: #FEF2F2; border-left: 4px solid var(--danger); padding: 1rem; margin-bottom: 0.5rem; border-radius: 0 8px 8px 0; }
+        .wrong-note .q { font-weight: 500; margin-bottom: 0.5rem; }
+        .wrong-note .a { color: var(--success); font-size: 0.9rem; }
+        .wrong-note .note { font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic; }
+        
+        /* Essay Library */
+        .essay-item { border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 0.5rem; cursor: pointer; transition: all 0.2s; }
+        .essay-item:hover { border-color: var(--primary); background: #EEF2FF; }
+        .essay-item h4 { color: var(--primary); margin-bottom: 0.3rem; }
+        .essay-item p { font-size: 0.85rem; color: var(--text-light); }
+        .essay-item .meta { display: flex; gap: 1rem; font-size: 0.75rem; color: var(--text-light); margin-top: 0.5rem; }
+        
+        /* Calculator */
+        .calc-result { background: linear-gradient(135deg, #EEF2FF, #E0E7FF); padding: 1.5rem; border-radius: 12px; text-align: center; }
+        .calc-result .value { font-size: 2rem; font-weight: bold; color: var(--primary); }
+        .calc-result .label { font-size: 0.85rem; color: var(--text-light); margin-top: 0.3rem; }
+        .calc-formula { background: #FEF3C7; padding: 1rem; border-radius: 8px; margin-top: 1rem; font-family: monospace; }
+        
+        /* Filter Bar */
+        .filter-bar { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .filter-bar .form-select { width: auto; min-width: 150px; }
+        
+        /* Toast */
+        .toast { position: fixed; bottom: 2rem; right: 2rem; padding: 1rem 1.5rem; background: var(--text); color: white; border-radius: 8px; z-index: 2000; transform: translateY(100px); opacity: 0; transition: all 0.3s; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.success { background: var(--success); }
+        .toast.error { background: var(--danger); }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header { padding: 1rem; }
+            .header h1 { font-size: 1.2rem; }
+            .header-info { flex-wrap: wrap; gap: 0.5rem; }
+            .stats-bar { flex-wrap: wrap; gap: 1rem; }
+            .nav-tabs { padding: 0 1rem; }
+            .nav-tab { padding: 0.8rem 1rem; font-size: 0.8rem; }
+            .main { padding: 1rem; }
+            .knowledge-grid { grid-template-columns: 1fr; }
+        }
+        
+        /* Hidden */
+        .hidden { display: none !important; }
+        
+        /* Breadcrumb */
+        .breadcrumb { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; font-size: 0.85rem; color: var(--text-light); }
+        .breadcrumb a { color: var(--primary); text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        
+        /* List styles */
+        .item-list { display: flex; flex-direction: column; gap: 0.5rem; }
+        .item-row { display: flex; align-items: center; gap: 1rem; padding: 0.8rem; background: var(--bg); border-radius: 8px; }
+        .item-row .title { flex: 1; }
+        .item-row .actions { display: flex; gap: 0.5rem; }
+        
+        /* Table */
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th, .data-table td { padding: 0.8rem; text-align: left; border-bottom: 1px solid var(--border); }
+        .data-table th { background: var(--bg); font-weight: 500; font-size: 0.85rem; color: var(--text-light); }
+        .data-table tr:hover { background: var(--bg); }
+        
+        /* Progress bar */
+        .progress-bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin-top: 0.5rem; }
+        .progress-bar .fill { height: 100%; background: var(--primary); transition: width 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>2026软考高项备考助手</h1>
+        <div class="header-info">
+            <span>📅 考试时间：2026年5月</span>
+            <span>📖 科目：信息系统项目管理师（高级）</span>
+            <span>🎯 目标：一次通关</span>
+        </div>
+    </div>
+    
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-label">总题量</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" id="stat-done">0</div>
+            <div class="stat-label">已练习</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" id="stat-correct">0%</div>
+            <div class="stat-label">正确率</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" id="stat-wrong">0</div>
+            <div class="stat-label">错题数</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" id="stat-day">0</div>
+            <div class="stat-label">剩余天数</div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="quiz">题库练习</button>
+        <button class="nav-tab" data-tab="knowledge">知识库</button>
+        <button class="nav-tab" data-tab="itto">ITTO速查</button>
+        <button class="nav-tab" data-tab="calc">计算题</button>
+        <button class="nav-tab" data-tab="essay">论文素材</button>
+        <button class="nav-tab" data-tab="wrong">错题本</button>
+        <button class="nav-tab" data-tab="plan">复习计划</button>
+        <button class="nav-tab" data-tab="stats">学习统计</button>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main">
+        <!-- 题库练习 Section -->
+        <div class="section active" id="section-quiz">
+            <div class="filter-bar">
+                <select class="form-select" id="quiz-category">
+                    <option value="all">全部分类</option>
+                    <option value="综合知识">综合知识</option>
+                    <option value="项目管理">项目管理</option>
+                    <option value="信息化">信息化</option>
+                    <option value="法律法规">法律法规</option>
+                    <option value="英语">英语</option>
+                </select>
+                <select class="form-select" id="quiz-knowledge-area">
+                    <option value="all">十大知识领域</option>
+                    <option value="整合管理">整合管理</option>
+                    <option value="范围管理">范围管理</option>
+                    <option value="进度管理">进度管理</option>
+                    <option value="成本管理">成本管理</option>
+                    <option value="质量管理">质量管理</option>
+                    <option value="资源管理">资源管理</option>
+                    <option value="沟通管理">沟通管理</option>
+                    <option value="风险管理">风险管理</option>
+                    <option value="采购管理">采购管理</option>
+                    <option value="干系人管理">干系人管理</option>
+                </select>
+                <select class="form-select" id="quiz-difficulty">
+                    <option value="all">全部难度</option>
+                    <option value="easy">基础</option>
+                    <option value="medium">中等</option>
+                    <option value="hard">困难</option>
+                </select>
+                <button class="btn btn-primary" id="btn-start-quiz">开始练习</button>
+                <button class="btn btn-outline" id="btn-random-quiz">随机10题</button>
+            </div>
+            
+            <!-- Quiz Display Area -->
+            <div id="quiz-container"></div>
+            
+            <!-- Quiz Controls -->
+            <div id="quiz-controls" class="hidden" style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn btn-outline" id="btn-prev">上一题</button>
+                <button class="btn btn-primary" id="btn-next">下一题</button>
+                <button class="btn btn-success" id="btn-submit-quiz">提交答案</button>
+                <button class="btn btn-warning" id="btn-add-wrong">加入错题本</button>
+            </div>
+        </div>
+        
+        <!-- 知识库 Section -->
+        <div class="section" id="section-knowledge">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">📚 信息系统项目管理师 - 知识体系</span>
+                </div>
+                <p style="color: var(--text-light); margin-bottom: 1rem;">点击卡片查看详细知识点内容</p>
+            </div>
+            <div class="knowledge-grid" id="knowledge-grid"></div>
+        </div>
+        
+        <!-- ITTO Section -->
+        <div class="section" id="section-itto">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">🔧 ITTO 输入-工具与技术-输出速查表</span>
+                    <select class="form-select" id="itto-process" style="width: auto;">
+                        <option value="all">全部过程</option>
+                    </select>
+                </div>
+            </div>
+            <div id="itto-container"></div>
+        </div>
+        
+        <!-- 计算题 Section -->
+        <div class="section" id="section-calc">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">🧮 挣值管理计算器</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">计划价值 (PV - Planned Value)</label>
+                    <input type="number" class="form-input" id="calc-pv" placeholder="如：100000">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">挣值 (EV - Earned Value)</label>
+                    <input type="number" class="form-input" id="calc-ev" placeholder="如：80000">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">实际成本 (AC - Actual Cost)</label>
+                    <input type="number" class="form-input" id="calc-ac" placeholder="如：90000">
+                </div>
+                <button class="btn btn-primary" id="btn-calculate">计算</button>
+                <button class="btn btn-outline" id="btn-calc-reset">重置</button>
+                
+                <div id="calc-results" class="hidden" style="margin-top: 1.5rem;">
+                    <div class="calc-result">
+                        <div class="value" id="calc-sv">0</div>
+                        <div class="label">进度偏差 SV</div>
+                    </div>
+                    <div class="calc-result">
+                        <div class="value" id="calc-spi">0</div>
+                        <div class="label">进度绩效指数 SPI</div>
+                    </div>
+                    <div class="calc-result">
+                        <div class="value" id="calc-cv">0</div>
+                        <div class="label">成本偏差 CV</div>
+                    </div>
+                    <div class="calc-result">
+                        <div class="value" id="calc-cpi">0</div>
+                        <div class="label">成本绩效指数 CPI</div>
+                    </div>
+                    <div class="calc-formula">
+                        <strong>判断标准：</strong><br>
+                        SV > 0 / SPI > 1：进度超前<br>
+                        SV < 0 / SPI < 1：进度落后<br>
+                        CV > 0 / CPI > 1：成本节约<br>
+                        CV < 0 / CPI < 1：成本超支<br>
+                        EAC = BAC / CPI（典型偏差）
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 1rem;">
+                <div class="card-header">
+                    <span class="card-title">📐 关键路径法</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">关键路径计算（输入活动，用逗号分隔）</label>
+                    <textarea class="form-textarea" id="cpm-input" placeholder="输入活动及其持续时间，格式：
+A(3) -> B(5) -> C(2)
+B -> D(4)
+C -> D"></textarea>
+                </div>
+                <button class="btn btn-primary" id="btn-cpm">计算关键路径</button>
+                <div id="cpm-results" class="hidden" style="margin-top: 1rem; padding: 1rem; background: #EEF2FF; border-radius: 8px;"></div>
+            </div>
+        </div>
+        
+        <!-- 论文素材 Section -->
+        <div class="section" id="section-essay">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">✍️ 论文素材库 - 十大管理领域</span>
+                    <button class="btn btn-primary" id="btn-add-essay">+ 添加素材</button>
+                </div>
+            </div>
+            <div id="essay-list"></div>
+        </div>
+        
+        <!-- 错题本 Section -->
+        <div class="section" id="section-wrong">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">📝 错题本</span>
+                    <button class="btn btn-outline" id="btn-export-wrong">导出错题</button>
+                </div>
+                <div id="wrong-list"></div>
+            </div>
+        </div>
+        
+        <!-- 复习计划 Section -->
+        <div class="section" id="section-plan">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">📅 复习计划</span>
+                    <button class="btn btn-primary" id="btn-add-plan">+ 添加任务</button>
+                </div>
+                <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem;">
+                    距离2026年5月软考还有 <strong id="days-remaining">--</strong> 天
+                </p>
+            </div>
+            <div id="plan-list"></div>
+        </div>
+        
+        <!-- 学习统计 Section -->
+        <div class="section" id="section-stats">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">📊 学习进度总览</span>
+                </div>
+                <div style="display: flex; justify-content: center; margin: 2rem 0;">
+                    <div class="progress-ring">
+                        <svg width="120" height="120">
+                            <circle class="bg" cx="60" cy="60" r="52"/>
+                            <circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="327" stroke-dashoffset="327" id="progress-circle"/>
+                        </svg>
+                        <text class="text" x="60" y="60" id="progress-text">0%</text>
+                    </div>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>知识领域</th>
+                            <th>已练习</th>
+                            <th>正确率</th>
+                            <th>掌握度</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stats-table"></tbody>
+                </table>
+            </div>
+            
+            <div class="card" style="margin-top: 1rem;">
+                <div class="card-header">
+                    <span class="card-title">📈 练习趋势</span>
+                </div>
+                <div id="trend-chart" style="height: 200px; display: flex; align-items: flex-end; gap: 4px; padding: 1rem;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">标题</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+    
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ==================== Data ====================
+        const KNOWLEDGE_AREAS = [
+            { id: 'zh', name: '整合管理', icon: '🔗', desc: '项目章程、变更管理、收尾', color: '#4F46E5' },
+            { id: 'fw', name: '范围管理', icon: '📦', desc: '范围定义、WBS创建、范围确认', color: '#7C3AED' },
+            { id: '进度', name: '进度管理', icon: '⏱️', desc: '活动排序、进度计划、进度控制', color: '#2563EB' },
+            { id: '成本', name: '成本管理', icon: '💰', desc: '成本估算、预算、成本控制', color: '#059669' },
+            { id: '质量', name: '质量管理', icon: '✅', desc: '质量规划、质量保证、质量控制', color: '#10B981' },
+            { id: '资源', name: '资源管理', icon: '👥', desc: '资源获取、资源分配、资源管理', color: '#F59E0B' },
+            { id: '沟通', name: '沟通管理', icon: '📢', desc: '沟通规划、沟通管理、监督沟通', color: '#EC4899' },
+            { id: '风险', name: '风险管理', icon: '⚠️', desc: '风险识别、定性分析、应对策略', color: '#EF4444' },
+            { id: '采购', name: '采购管理', icon: '🛒', desc: '采购规划、招标、合同管理', color: '#8B5CF6' },
+            { id: '干系人', name: '干系人管理', icon: '🎯', desc: '识别干系人、规划参与、管理参与', color: '#06B6D4' },
+            { id: 'it', name: '信息化知识', icon: '💻', desc: '云计算、大数据、AI、区块链', color: '#6366F1' },
+            { id: 'law', name: '法律法规', icon: '📜', desc: '数据安全法、网络安全法、招标法', color: '#84CC16' }
+        ];
+
+        const SAMPLE_QUESTIONS = [
+            {
+                id: 1,
+                category: '综合知识',
+                knowledge: '成本管理',
+                difficulty: 'medium',
+                question: '某项目预算为100万元，计划完成50%时，实际成本支出45万元，挣值为40万元。此时的进度绩效指数（SPI）为多少？',
+                options: ['A. 0.8', 'B. 0.89', 'C. 0.9', 'D. 1.0'],
+                answer: 1,
+                explanation: 'SPI = EV / PV = 40 / 45 ≈ 0.89。SPI小于1表示进度落后。'
+            },
+            {
+                id: 2,
+                category: '项目管理',
+                knowledge: '风险管理',
+                difficulty: 'easy',
+                question: '在风险管理过程中，"识别风险"属于哪个过程组的活动？',
+                options: ['A. 规划过程组', 'B. 执行过程组', 'C. 监控过程组', 'D. 启动过程组'],
+                answer: 0,
+                explanation: '识别风险是规划风险应对过程的输出，属于规划过程组。'
+            },
+            {
+                id: 3,
+                category: '信息化',
+                knowledge: 'it',
+                difficulty: 'medium',
+                question: '以下哪个不属于"新基建"的七大领域？',
+                options: ['A. 5G基站建设', 'B. 大数据中心', 'C. 房地产开发', 'D. 人工智能'],
+                answer: 2,
+                explanation: '新基建包括5G基站建设、大数据中心、人工智能、工业互联网、特高压、城际高铁和轨道交通、充电桩。不包括房地产开发。'
+            },
+            {
+                id: 4,
+                category: '法律法规',
+                knowledge: 'law',
+                difficulty: 'easy',
+                question: '根据《数据安全法》，数据处理者应当按照规定建立健全数据安全管理制度，落实数据安全保护责任。该法规于何时正式施行？',
+                options: ['A. 2020年9月1日', 'B. 2021年9月1日', 'C. 2021年11月1日', 'D. 2022年1月1日'],
+                answer: 2,
+                explanation: '《数据安全法》于2021年6月10日通过，自2021年11月1日起施行。'
+            },
+            {
+                id: 5,
+                category: '英语',
+                knowledge: 'it',
+                difficulty: 'medium',
+                question: 'What does "EVM" stand for in project management?',
+                options: ['A. Enterprise Value Management', 'B. Earned Value Management', 'C. Estimated Value Measurement', 'D. Effective Value Method'],
+                answer: 1,
+                explanation: 'EVM stands for Earned Value Management, a technique used to measure project performance.'
+            },
+            {
+                id: 6,
+                category: '项目管理',
+                knowledge: '整合管理',
+                difficulty: 'hard',
+                question: '项目章程的批准标志着项目的正式开始。在项目章程中，必须包含以下哪项内容？',
+                options: ['A. 详细的项目预算', 'B. 项目的总体里程碑', 'C. 项目的质量标准', 'D. 项目的风险登记册'],
+                answer: 1,
+                explanation: '项目章程必须包含的内容包括：项目目的、总体里程碑、总体要求、关键干系人名单、授权项目经理、概括性预算等。详细预算、质量标准、风险登记册属于项目管理计划的内容。'
+            },
+            {
+                id: 7,
+                category: '综合知识',
+                knowledge: '进度管理',
+                difficulty: 'hard',
+                question: '某项目有四个活动：A(3天)、B(5天)、C(4天)、D(2天)。A和B可以并行进行，C依赖A，D依赖B和C。项目的关键路径长度是多少天？',
+                options: ['A. 10天', 'B. 12天', 'C. 8天', 'D. 14天'],
+                answer: 0,
+                explanation: '路径1：A→C→D = 3+4+2 = 9天；路径2：B→D = 5+2 = 7天。最长路径为9天。'
+            },
+            {
+                id: 8,
+                category: '项目管理',
+                knowledge: '质量管理',
+                difficulty: 'medium',
+                question: '质量测量指标是对项目或产品属性的什么量化？',
+                options: ['A. 质量需求', 'B. 质量控制界限', 'C. 质量基准', 'D. 质量测量指标'],
+                answer: 0,
+                explanation: '质量测量指标是对项目或产品属性的量化测量，提供了测量质量满足要求的程度的客观依据。'
+            },
+            {
+                id: 9,
+                category: '综合知识',
+                knowledge: '成本管理',
+                difficulty: 'medium',
+                question: '非典型偏差的EAC（完工估算）计算公式是？',
+                options: ['A. EAC = BAC / CPI', 'B. EAC = AC + ETC', 'C. EAC = BAC / SPI', 'D. EAC = AC + (BAC - EV)'],
+                answer: 3,
+                explanation: '典型偏差：EAC = BAC / CPI；非典型偏差：EAC = AC + (BAC - EV)。'
+            },
+            {
+                id: 10,
+                category: '信息化',
+                knowledge: 'it',
+                difficulty: 'easy',
+                question: '以下哪个不是云计算的服务模式？',
+                options: ['A. IaaS', 'B. PaaS', 'C. SaaS', 'D. TaaS'],
+                answer: 3,
+                explanation: '云计算三大服务模式：IaaS（基础设施即服务）、PaaS（平台即服务）、SaaS（软件即服务）。TaaS不是标准云计算服务模式。'
+            },
+            {
+                id: 11,
+                category: '项目管理',
+                knowledge: '资源管理',
+                difficulty: 'medium',
+                question: '在资源管理中，"塔克曼阶梯理论"描述了团队发展的哪几个阶段？',
+                options: ['A. 形成、风暴、规范、表现', 'B. 启动、规划、执行、收尾', 'C. 识别、分配、监控、释放', 'D. 招聘、培训、激励、评估'],
+                answer: 0,
+                explanation: '塔克曼阶梯理论：形成期（Forming）、风暴期（Storming）、规范期（Norming）、表现期（Performing）。'
+            },
+            {
+                id: 12,
+                category: '综合知识',
+                knowledge: '风险管理',
+                difficulty: 'hard',
+                question: '定量风险分析通常使用以下哪种技术？',
+                options: ['A. 德尔菲技术', 'B. 头脑风暴', 'C. 蒙特卡洛模拟', 'D. SWOT分析'],
+                answer: 2,
+                explanation: '德尔菲技术、头脑风暴、SWOT分析属于定性风险分析技术。蒙特卡洛模拟是定量风险分析的典型技术。'
+            }
+        ];
+
+        const ITTO_DATA = {
+            '制定项目章程': {
+                inputs: ['商业论证', '协议', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据收集', '人际关系与团队技能', '会议'],
+                outputs: ['项目章程', '假设日志']
+            },
+            '制定项目管理计划': {
+                inputs: ['项目章程', '其他过程的输出', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据收集', '会议'],
+                outputs: ['项目管理计划']
+            },
+            '指导与管理项目工作': {
+                inputs: ['项目管理计划', '项目文件', '批准的变更请求', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '项目管理信息系统', '会议'],
+                outputs: ['可交付成果', '工作绩效数据', '问题日志', '变更请求', '项目文件更新', '项目管理计划更新', '组织过程资产更新']
+            },
+            '管理项目知识': {
+                inputs: ['项目管理计划', '项目文件', '可交付成果', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '知识管理', '信息管理', '人际关系与团队技能'],
+                outputs: ['经验教训登记册', '项目管理计划更新', '组织过程资产更新']
+            },
+            '监控项目工作': {
+                inputs: ['项目管理计划', '项目文件', '工作绩效信息', '协议', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据分析', '决策', '会议'],
+                outputs: ['变更请求', '工作绩效报告', '项目管理计划更新', '项目文件更新']
+            },
+            '实施整体变更控制': {
+                inputs: ['项目管理计划', '项目文件', '工作绩效报告', '变更请求', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '工具与技术', '数据分析', '决策', '会议'],
+                outputs: ['批准的变更请求', '变更日志', '项目管理计划更新', '项目文件更新']
+            },
+            '结束项目或阶段': {
+                inputs: ['项目管理计划', '项目文件', '验收的可交付成果', '立项文件', '协议', '采购文档', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据分析', '会议'],
+                outputs: ['项目文件更新', '移交的最终产品/服务/成果', '最终报告', '组织过程资产更新']
+            },
+            '规划范围管理': {
+                inputs: ['项目章程', '项目管理计划', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据分析', '会议'],
+                outputs: ['范围管理计划', '需求管理计划']
+            },
+            '收集需求': {
+                inputs: ['项目章程', '项目管理计划', '项目文件', '商业论证', '协议', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据收集', '数据分析', '决策', '人际关系与团队技能', '原型法', '头脑风暴'],
+                outputs: ['需求文件', '需求跟踪矩阵']
+            },
+            '定义范围': {
+                inputs: ['项目章程', '项目管理计划', '项目文件', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据分析', '决策', '人际关系与团队技能', '产品分析'],
+                outputs: ['项目范围说明书', '项目文件更新']
+            },
+            '创建WBS': {
+                inputs: ['项目管理计划', '项目文件', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '分解'],
+                outputs: ['范围基准', '项目文件更新']
+            },
+            '确认范围': {
+                inputs: ['项目管理计划', '项目文件', '核实的可交付成果', '工作绩效数据'],
+                tools: ['检查', '决策'],
+                outputs: ['验收的可交付成果', '变更请求', '工作绩效信息']
+            },
+            '控制范围': {
+                inputs: ['项目管理计划', '项目文件', '工作绩效数据', '组织过程资产'],
+                tools: ['数据分析'],
+                outputs: ['变更请求', '工作绩效信息', '项目管理计划更新', '项目文件更新']
+            },
+            '规划进度管理': {
+                inputs: ['项目章程', '项目管理计划', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据分析', '会议'],
+                outputs: ['进度管理计划']
+            },
+            '定义活动': {
+                inputs: ['项目管理计划', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '分解', '滚动式规划', '会议'],
+                outputs: ['活动清单', '活动属性', '里程碑清单', '变更请求']
+            },
+            '排列活动顺序': {
+                inputs: ['项目管理计划', '项目文件', '企业环境因素', '组织过程资产'],
+                tools: ['紧前关系绘图法', '确定依赖关系', '提前量和滞后量', '项目管理信息系统'],
+                outputs: ['项目进度网络图', '项目文件更新']
+            },
+            '估算活动持续时间': {
+                inputs: ['项目管理计划', '项目文件', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '类比估算', '参数估算', '三点估算', '自下而上估算', '数据分析', '决策', '会议'],
+                outputs: ['持续时间估算', '估算依据', '项目文件更新']
+            },
+            '制定进度计划': {
+                inputs: ['项目管理计划', '项目文件', '协议', '企业环境因素', '组织过程资产'],
+                tools: ['进度网络分析', '关键路径法', '资源优化', '数据分析', '提前量和滞后量', '压缩进度', '计划评审技术', '项目管理信息系统'],
+                outputs: ['进度基准', '项目进度计划', '进度数据', '项目日历', '变更请求', '项目管理计划更新', '项目文件更新']
+            },
+            '控制进度': {
+                inputs: ['项目管理计划', '项目文件', '组织过程资产', '工作绩效数据', '项目日历'],
+                tools: ['数据分析', '关键路径法', '项目管理信息系统', '资源优化', '提前量和滞后量', '压缩进度'],
+                outputs: ['变更请求', '工作绩效信息', '项目管理计划更新', '项目文件更新', '组织过程资产更新']
+            },
+            '规划成本管理': {
+                inputs: ['项目章程', '项目管理计划', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据分析', '会议'],
+                outputs: ['成本管理计划']
+            },
+            '估算成本': {
+                inputs: ['项目管理计划', '项目文件', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '类比估算', '参数估算', '自下而上估算', '三点估算', '数据分析', '项目管理信息系统', '决策'],
+                outputs: ['成本估算', '估算依据', '项目文件更新']
+            },
+            '制定预算': {
+                inputs: ['项目管理计划', '项目文件', '商业论证', '协议', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '成本汇总', '数据分析', '历史信息审核', '资金限制平衡', '融资'],
+                outputs: ['成本基准', '项目资金需求', '项目文件更新']
+            },
+            '控制成本': {
+                inputs: ['项目管理计划', '项目文件', '项目资金需求', '工作绩效数据', '组织过程资产'],
+                tools: ['专家判断', '数据分析', '挣值分析', '完工尚需绩效指数', '项目管理信息系统'],
+                outputs: ['变更请求', '工作绩效信息', '项目管理计划更新', '项目文件更新', '组织过程资产更新']
+            },
+            '规划质量管理': {
+                inputs: ['项目章程', '项目管理计划', '项目文件', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据收集', '数据分析', '决策', '人际关系与团队技能', '过程分析', '会议'],
+                outputs: ['质量管理计划', '质量测量指标', '项目管理计划更新', '项目文件更新']
+            },
+            '管理质量': {
+                inputs: ['项目管理计划', '项目文件', '组织过程资产'],
+                tools: ['数据收集', '数据分析', '决策', '人际关系与团队技能', '过程分析', '审计', '面向X的设计', '问题解决', '质量改进方法'],
+                outputs: ['质量报告', '测试与评估文件', '变更请求', '项目管理计划更新', '项目文件更新', '组织过程资产更新']
+            },
+            '控制质量': {
+                inputs: ['项目管理计划', '项目文件', '批准的变更请求', '可交付成果', '工作绩效数据', '质量测量指标', '质量测量指标'],
+                tools: ['检查', '测试/产品评估', '数据分析', '问题解决', '数据表现', '会议'],
+                outputs: ['质量控制测量结果', '核实的可交付成果', '工作绩效信息', '变更请求', '项目管理计划更新', '项目文件更新']
+            },
+            '规划资源管理': {
+                inputs: ['项目章程', '项目管理计划', '项目文件', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据展示', '组织理论', '会议'],
+                outputs: ['资源管理计划', '团队章程', '项目文件更新']
+            },
+            '估算活动资源': {
+                inputs: ['项目管理计划', '项目文件', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '自下而上估算', '类比估算', '参数估算', '数据分析', '项目管理信息系统', '会议'],
+                outputs: ['资源需求', '估算依据', '项目文件更新', '资源分解结构']
+            },
+            '获取资源': {
+                inputs: ['项目管理计划', '项目文件', '企业环境因素', '组织过程资产'],
+                tools: ['决策', '人际关系与团队技能', '预分派', '谈判'],
+                outputs: ['物质资源分配单', '项目团队派工单', '资源日历', '变更请求', '项目管理计划更新', '项目文件更新', '组织过程资产更新']
+            },
+            '建设团队': {
+                inputs: ['项目管理计划', '项目文件', '企业环境因素', '组织过程资产'],
+                tools: ['集中办公', '虚拟团队', '沟通技术', '人际关系与团队技能', '认可与奖励', '培训', '个人与团队评估', '会议'],
+                outputs: ['团队绩效评价', '变更请求', '项目管理计划更新', '项目文件更新', '企业环境因素更新', '组织过程资产更新']
+            },
+            '管理团队': {
+                inputs: ['项目管理计划', '项目文件', '项目团队派工单', '工作绩效报告', '团队章程', '企业环境因素', '组织过程资产'],
+                tools: ['人际关系与团队技能', '项目管理信息系统', '决策'],
+                outputs: ['变更请求', '工作绩效信息', '项目管理计划更新', '项目文件更新', '组织过程资产更新']
+            },
+            '控制资源': {
+                inputs: ['项目管理计划', '项目文件', '工作绩效数据', '协议', '组织过程资产'],
+                tools: ['数据分析', '问题解决', '人际关系与团队技能', '项目管理信息系统'],
+                outputs: ['变更请求', '工作绩效信息', '项目管理计划更新', '项目文件更新', '组织过程资产更新']
+            },
+            '规划沟通管理': {
+                inputs: ['项目章程', '项目管理计划', '项目文件', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '信息需求分析', '沟通技术', '沟通模型', '沟通方法', '人际关系与团队技能', '数据表现', '会议'],
+                outputs: ['沟通管理计划', '项目管理计划更新', '项目文件更新']
+            },
+            '管理沟通': {
+                inputs: ['项目管理计划', '项目文件', '项目团队派工单', '工作绩效报告', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '沟通技术', '沟通方法', '沟通技能', '项目管理信息系统', '项目报告发布', '人际关系与团队技能', '会议'],
+                outputs: ['项目沟通', '项目管理计划更新', '项目文件更新', '组织过程资产更新']
+            },
+            '监督沟通': {
+                inputs: ['项目管理计划', '项目文件', '工作绩效数据', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '项目管理信息系统', '数据分析', '人际关系与团队技能', '会议'],
+                outputs: ['变更请求', '工作绩效信息', '项目管理计划更新', '项目文件更新', '组织过程资产更新']
+            },
+            '规划风险管理': {
+                inputs: ['项目章程', '项目管理计划', '项目文件', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据分析', '会议'],
+                outputs: ['风险管理计划']
+            },
+            '识别风险': {
+                inputs: ['项目管理计划', '项目文件', '项目章程', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据收集', '数据分析', '人际关系与团队技能', '列表清单', '会议'],
+                outputs: ['风险登记册', '风险报告', '项目文件更新']
+            },
+            '实施定性风险分析': {
+                inputs: ['项目管理计划', '项目文件', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据收集', '数据分析', '人际关系与团队技能', '风险分类', '数据表现', '会议'],
+                outputs: ['项目文件更新']
+            },
+            '实施定量风险分析': {
+                inputs: ['项目管理计划', '项目文件', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据收集', '展示威胁', '展示机会', '不确定性表现', '数据分析'],
+                outputs: ['项目文件更新']
+            },
+            '规划风险应对': {
+                inputs: ['项目管理计划', '项目文件', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据收集', '人际关系与团队技能', '威胁应对策略', '机会应对策略', '应急应对策略', '整体项目风险应对策略', '数据分析', '决策'],
+                outputs: ['变更请求', '项目管理计划更新', '项目文件更新']
+            },
+            '实施风险应对': {
+                inputs: ['项目管理计划', '项目文件', '组织过程资产'],
+                tools: ['专家判断', '人际关系与团队技能', '项目管理信息系统'],
+                outputs: ['变更请求', '项目文件更新']
+            },
+            '监督风险': {
+                inputs: ['项目管理计划', '项目文件', '工作绩效数据', '变更请求', '企业环境因素', '组织过程资产'],
+                tools: ['数据分析', '审计', '会议'],
+                outputs: ['变更请求', '工作绩效信息', '项目管理计划更新', '项目文件更新', '组织过程资产更新']
+            },
+            '规划采购管理': {
+                inputs: ['项目章程', '项目管理计划', '项目文件', '商业论证', '协议', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据收集', '数据分析', '供方选择分析', '会议'],
+                outputs: ['采购管理计划', '采购策略', '招标文件', '采购工作说明书', '供方选择标准', '自制外购决策', '变更请求', '项目文件更新']
+            },
+            '实施采购': {
+                inputs: ['项目管理计划', '项目文件', '采购文档', '建议书', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '广告', '投标人会议', '数据收集', '数据分析', '人际关系与团队技能', '谈判'],
+                outputs: ['选定的卖方', '协议', '变更请求', '项目管理计划更新', '项目文件更新', '组织过程资产更新']
+            },
+            '控制采购': {
+                inputs: ['项目管理计划', '项目文件', '采购文档', '协议', '已批准的变更请求', '工作绩效数据', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '索赔管理', '数据分析', '检查', '审计'],
+                outputs: ['关闭的采购', '工作绩效信息', '变更请求', '项目管理计划更新', '项目文件更新', '组织过程资产更新']
+            },
+            '识别干系人': {
+                inputs: ['项目章程', '项目管理计划', '项目文件', '协议', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据收集', '数据分析', '数据表现', '人际关系与团队技能', '会议'],
+                outputs: ['干系人登记册', '变更请求']
+            },
+            '规划干系人参与': {
+                inputs: ['项目章程', '项目管理计划', '项目文件', '协议', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '数据收集', '数据分析', '决策', '数据表现', '会议'],
+                outputs: ['干系人参与计划']
+            },
+            '管理干系人参与': {
+                inputs: ['项目管理计划', '项目文件', '变更请求', '企业环境因素', '组织过程资产'],
+                tools: ['专家判断', '沟通技能', '人际关系与团队技能', '基本规则', '会议'],
+                outputs: ['变更请求', '项目管理计划更新', '项目文件更新', '组织过程资产更新']
+            },
+            '监督干系人参与': {
+                inputs: ['项目管理计划', '项目文件', '工作绩效数据', '企业环境因素', '组织过程资产'],
+                tools: ['数据分析', '决策', '数据表现', '沟通技能', '人际关系与团队技能', '会议'],
+                outputs: ['变更请求', '工作绩效信息', '项目管理计划更新', '项目文件更新']
+            }
+        };
+
+        const ESSAY_TOPICS = [
+            { id: 1, title: '论信息系统项目的风险管理', year: 2024, times: 3, key: ['风险识别', '定性/定量分析', '风险应对', '风险监控'] },
+            { id: 2, title: '论信息系统项目质量管理', year: 2024, times: 2, key: ['质量规划', '质量保证', '质量控制', '质量改进'] },
+            { id: 3, title: '论信息系统项目进度管理', year: 2023, times: 4, key: ['活动定义', '活动排序', '进度估算', '制定进度计划'] },
+            { id: 4, title: '论信息系统项目成本管理', year: 2023, times: 3, key: ['成本估算', '成本预算', '成本控制', '挣值分析'] },
+            { id: 5, title: '论信息系统项目人力资源管理', year: 2023, times: 2, key: ['团队建设', '管理团队', '冲突管理', '塔克曼阶梯'] },
+            { id: 6, title: '论信息系统项目沟通管理', year: 2022, times: 3, key: ['沟通规划', '管理沟通', '监督沟通', '沟通渠道'] },
+            { id: 7, title: '论信息系统项目采购管理', year: 2022, times: 2, key: ['采购规划', '实施采购', '控制采购', '合同管理'] },
+            { id: 8, title: '论信息系统项目范围管理', year: 2022, times: 3, key: ['范围定义', '创建WBS', '范围确认', '范围控制'] },
+            { id: 9, title: '论信息系统项目整合管理', year: 2021, times: 4, key: ['项目章程', '项目管理计划', '整体变更', '项目收尾'] },
+            { id: 10, title: '论信息系统项目干系人管理', year: 2021, times: 2, key: ['识别干系人', '规划参与', '管理参与', '监督参与'] }
+        ];
+
+        const KNOWLEDGE_DETAILS = {
+            '整合管理': `
+                <h3>项目章程</h3>
+                <p>项目章程是项目的"宪法"，由项目启动者或发起人批准，正式宣告项目开始。</p>
+                <p><strong>必须包含的内容：</strong></p>
+                <ul>
+                    <li>项目目的</li>
+                    <li>可测量的项目目标和成功标准</li>
+                    <li>总体里程碑</li>
+                    <li>概括性预算</li>
+                    <li>授权的项目经理</li>
+                    <li>关键干系人名单</li>
+                </ul>
+                
+                <h3>项目管理计划</h3>
+                <p>项目管理计划是项目的主计划，定义了项目如何执行、监控和收尾。</p>
+                <p><strong>包含的子计划：</strong></p>
+                <ul>
+                    <li>范围、进度、成本三大基准</li>
+                    <li>质量管理计划</li>
+                    <li>资源管理计划</li>
+                    <li>沟通管理计划</li>
+                    <li>风险管理计划</li>
+                    <li>采购管理计划</li>
+                    <li>干系人参与计划</li>
+                </ul>
+                
+                <h3>整体变更控制</h3>
+                <p>变更控制委员会（CCB）负责审查、批准或拒绝变更请求。</p>
+                <p><strong>变更流程：</strong></p>
+                <ol>
+                    <li>变更提出 → 记录变更请求</li>
+                    <li>变更初审 → 分析影响</li>
+                    <li>变更审查 → CCB审批</li>
+                    <li>变更实施 → 更新文档</li>
+                    <li>变更验证 → 确认完成</li>
+                </ol>
+            `,
+            '范围管理': `
+                <h3>范围管理计划</h3>
+                <p>范围管理计划是项目管理的"指南针"，定义了如何管理项目范围。</p>
+                
+                <h3>WBS（工作分解结构）</h3>
+                <p>WBS是范围基准的核心，将项目工作分解为更小、更易管理的组成部分。</p>
+                <p><strong>创建WBS的原则：</strong></p>
+                <ul>
+                    <li>100%原则：包含所有工作</li>
+                    <li>分解层级：4-6层为宜</li>
+                    <li>80小时原则：最底层不超过80小时</li>
+                    <li>滚动波式规划：近期详细，远期粗略</li>
+                </ul>
+                
+                <h3>范围蔓延 vs 范围潜变</h3>
+                <p><strong>范围蔓延（Scope Creep）：</strong>未控制范围内的扩大</p>
+                <p><strong>范围潜变（Scope Creep）：</strong>客户不断提出小需求</p>
+                <p>两者都是范围管理的挑战，需要通过整体变更控制来管理。</p>
+            `,
+            '进度管理': `
+                <h3>关键路径法（CPM）</h3>
+                <p>关键路径是项目中时间最长的路径，决定项目最短完成时间。</p>
+                <p><strong>关键路径特征：</strong></p>
+                <ul>
+                    <li>总时差（Total Float）= 0</li>
+                    <li>自由时差（Free Float）= 0</li>
+                    <li>项目最短工期 = 所有路径中最长路径的长度</li>
+                </ul>
+                
+                <h3>关键日期法</h3>
+                <p>只关心关键里程碑，不关心详细计划。</p>
+                
+                <h3>进度压缩技术</h3>
+                <ul>
+                    <li><strong>赶工（Crashing）：</strong>增加资源，成本换时间</li>
+                    <li><strong>快速跟进（Fast Tracking）：</strong>并行执行，风险增加</li>
+                </ul>
+                
+                <h3>资源平滑 vs 资源平衡</h3>
+                <p><strong>资源平滑：</strong>在时差范围内调整，不改变关键路径</p>
+                <p><strong>资源平衡：</strong>可能改变关键路径</p>
+            `,
+            '成本管理': `
+                <h3>挣值管理（EVM）核心指标</h3>
+                <p><strong>PV（计划价值）：</strong>应该完成的工作的价值</p>
+                <p><strong>EV（挣值）：</strong>实际完成的工作的价值</p>
+                <p><strong>AC（实际成本）：</strong>实际花费</p>
+                
+                <h3>偏差分析</h3>
+                <ul>
+                    <li><strong>SV（进度偏差）</strong> = EV - PV，SV>0表示进度超前</li>
+                    <li><strong>CV（成本偏差）</strong> = EV - AC，CV>0表示成本节约</li>
+                    <li><strong>SPI</strong> = EV/PV，SPI>1表示进度超前</li>
+                    <li><strong>CPI</strong> = EV/AC，CPI>1表示成本节约</li>
+                </ul>
+                
+                <h3>EAC（完工估算）计算</h3>
+                <ul>
+                    <li><strong>典型偏差：</strong>EAC = BAC / CPI</li>
+                    <li><strong>非典型偏差：</strong>EAC = AC + (BAC - EV)</li>
+                    <li><strong>复合偏差：</strong>EAC = AC + (BAC - EV) / (CPI × SPI)</li>
+                </ul>
+            `,
+            '质量管理': `
+                <h3>质量管理的三个过程</h3>
+                <ul>
+                    <li><strong>规划质量管理：</strong>识别质量标准和要求</li>
+                    <li><strong>管理质量：</strong>执行质量保证活动</li>
+                    <li><strong>控制质量：</strong>监督具体成果是否符合质量标准</li>
+                </ul>
+                
+                <h3>质量工具</h3>
+                <ul>
+                    <li><strong>老七工具：</strong>因果图、流程图、检查表、帕累托图、直方图、控制图、散点图</li>
+                    <li><strong>新七工具：</strong>亲和图、过程决策程序图、关联图、树状图、优先矩阵、活动网络图、矩阵图</li>
+                </ul>
+                
+                <h3>质量成本</h3>
+                <p><strong>一致性成本：</strong>预防成本 + 评估成本</p>
+                <p><strong>非一致性成本：</strong>内部失败成本 + 外部失败成本</p>
+            `,
+            '资源管理': `
+                <h3>塔克曼阶梯理论</h3>
+                <ul>
+                    <li><strong>形成期（Forming）：</strong>团队成员相互认识，了解项目目标</li>
+                    <li><strong>风暴期（Storming）：</strong>团队内部冲突，角色与职责不清</li>
+                    <li><strong>规范期（Norming）：</strong>团队协作顺畅，开始高效工作</li>
+                    <li><strong>表现期（Performing）：</strong>团队运作最佳，高度自律</li>
+                </ul>
+                
+                <h3>资源管理策略</h3>
+                <ul>
+                    <li><strong>预分派：</strong>事先确定团队成员</li>
+                    <li><strong>谈判：</strong>与职能经理协商资源</li>
+                    <li><strong>招募：</strong>招聘外部资源</li>
+                    <li><strong>虚拟团队：</strong>利用信息技术组建团队</li>
+                </ul>
+                
+                <h3>冲突管理策略</h3>
+                <p>撤退/回避 → 缓和/包容 → 妥协/调解 → 强迫/命令 → 合作/解决问题</p>
+            `,
+            '沟通管理': `
+                <h3>沟通模型</h3>
+                <p>发送者 → 编码 → 渠道 → 解码 → 接收者</p>
+                <p>反馈确认沟通成功</p>
+                
+                <h3>沟通方法</h3>
+                <ul>
+                    <li><strong>交互式沟通：</strong>即时反馈（会议、电话）</li>
+                    <li><strong>推式沟通：</strong>主动推送（邮件、报告）</li>
+                    <li><strong>拉式沟通：</strong>按需获取（知识库、门户）</li>
+                </ul>
+                
+                <h3>沟通渠道计算</h3>
+                <p>N = n(n-1)/2（n为干系人数量）</p>
+                
+                <h3>沟通管理计划内容</h3>
+                <ul>
+                    <li>谁需要什么信息</li>
+                    <li>何时需要</li>
+                    <li>如何获取</li>
+                    <li>使用什么媒介</li>
+                </ul>
+            `,
+            '风险管理': `
+                <h3>风险分类</h3>
+                <ul>
+                    <li><strong>按来源：</strong>已知风险 vs 未知风险</li>
+                    <li><strong>按影响：</strong>机会 vs 威胁</li>
+                    <li><strong>按可管理性：</strong>可预测 vs 不可预测</li>
+                </ul>
+                
+                <h3>风险识别技术</h3>
+                <ul>
+                    <li>头脑风暴</li>
+                    <li>德尔菲技术</li>
+                    <li>访谈</li>
+                    <li>根本原因分析</li>
+                    <li>SWOT分析</li>
+                    <li>检查表</li>
+                </ul>
+                
+                <h3>风险应对策略</h3>
+                <p><strong>威胁应对：</strong>规避、转移、减轻、接受</p>
+                <p><strong>机会应对：</strong>开拓、分享、提高、接受</p>
+                <p><strong>应急应对：</strong>制定弹回计划</p>
+            `,
+            '采购管理': `
+                <h3>采购管理流程</h3>
+                <ol>
+                    <li>规划采购管理</li>
+                    <li>实施采购</li>
+                    <li>控制采购</li>
+                </ol>
+                
+                <h3>合同类型</h3>
+                <ul>
+                    <li><strong>总价合同：</strong>固定价格，风险低
+                        <ul>
+                            <li>FFP（固定总价）</li>
+                            <li>FPEPA（固定总价加激励）</li>
+                            <li>FP-EPA（固定总价加经济调整）</li>
+                        </ul>
+                    </li>
+                    <li><strong>成本补偿合同：</strong>实报实销，风险高
+                        <ul>
+                            <li>CPPC（成本加成本百分比）</li>
+                            <li>CPFF（成本加固定费用）</li>
+                            <li>CPIF（成本加激励费用）</li>
+                            <li>CPAF（成本加奖励费用）</li>
+                        </ul>
+                    </li>
+                    <li><strong>工料合同（T&M）：</strong>按工时和材料计价</li>
+                </ul>
+            `,
+            '干系人管理': `
+                <h3>干系人分析</h3>
+                <p>评估干系人的利益、影响、期望。</p>
+                
+                <h3>干系人参与评估矩阵</h3>
+                <table>
+                    <tr><th>当前</th><th>期望</th><th>策略</th></tr>
+                    <tr><td>C</td><td>D</td><td>重点管理</td></tr>
+                    <tr><td>C</td><td>N</td><td>随时告知</td></tr>
+                    <tr><td>D</td><td>C</td><td>令其满意</td></tr>
+                    <tr><td>N</td><td>D</td><td>监督</td></tr>
+                </table>
+                <p>C=不知晓, D=抵制, N=中立, S=支持</p>
+                
+                <h3>管理干系人参与的要点</h3>
+                <ul>
+                    <li>了解干系人的期望和需求</li>
+                    <li>保持有效的沟通</li>
+                    <li>及时处理冲突</li>
+                    <li>让干系人适度参与</li>
+                </ul>
+            `,
+            '信息化知识': `
+                <h3>云计算</h3>
+                <p><strong>服务模式：</strong></p>
+                <ul>
+                    <li>IaaS（基础设施即服务）：虚拟机、存储、网络</li>
+                    <li>PaaS（平台即服务）：开发平台、数据库</li>
+                    <li>SaaS（软件即服务）：应用软件</li>
+                </ul>
+                <p><strong>部署模式：</strong>公有云、私有云、混合云、社区云</p>
+                
+                <h3>大数据</h3>
+                <p><strong>5V特征：</strong>Volume（大量）、Velocity（高速）、Variety（多样）、Value（价值）、Veracity（真实性）</p>
+                <p><strong>技术：</strong>Hadoop、Spark、Hive、HBase</p>
+                
+                <h3>人工智能</h3>
+                <p><strong>核心方向：</strong>机器学习、深度学习、自然语言处理、计算机视觉</p>
+                <p><strong>应用：</strong>生成式AI、大模型、智能问答</p>
+                
+                <h3>区块链</h3>
+                <p><strong>特征：</strong>去中心化、不可篡改、可追溯、透明性</p>
+                <p><strong>应用：</strong>数字货币、供应链金融、电子存证</p>
+            `,
+            '法律法规': `
+                <h3>《数据安全法》</h3>
+                <p><strong>施行时间：</strong>2021年11月1日</p>
+                <p><strong>核心制度：</strong></p>
+                <ul>
+                    <li>数据分类分级保护</li>
+                    <li>数据安全审查</li>
+                    <li>数据出境安全评估</li>
+                    <li>数据交易管理制度</li>
+                </ul>
+                
+                <h3>《网络安全法》</h3>
+                <p><strong>施行时间：</strong>2017年6月1日</p>
+                <p><strong>核心要点：</strong></p>
+                <ul>
+                    <li>网络安全等级保护制度</li>
+                    <li>关键信息基础设施保护</li>
+                    <li>网络信息内容安全</li>
+                </ul>
+                
+                <h3>《招标投标法》</h3>
+                <p><strong>必须招标：</strong></p>
+                <ul>
+                    <li>大型基础设施、公用事业</li>
+                    <li>全部或部分使用国有资金投资或融资</li>
+                    <li>使用国际组织或外国政府贷款、援助资金</li>
+                </ul>
+                
+                <h3>《政府采购法》</h3>
+                <p><strong>采购方式：</strong>公开招标、邀请招标、竞争性谈判、单一来源、询价</p>
+                <p><strong>采购限额标准：</strong>分散采购限额（100万）、公开招标限额（200万）</p>
+            `
+        };
+
+        // ==================== State ====================
+        let state = {
+            questions: [],
+            currentQuiz: [],
+            currentIndex: 0,
+            answers: {},
+            wrongNotes: [],
+            essayMaterials: [],
+            studyPlans: [],
+            stats: {
+                total: 0,
+                done: 0,
+                correct: 0,
+                byArea: {}
+            },
+            trend: []
+        };
+
+        // ==================== Initialize ====================
+        function init() {
+            loadState();
+            initQuestions();
+            initKnowledgeGrid();
+            initITTO();
+            initEssay();
+            initStats();
+            updateStatsBar();
+            setupEventListeners();
+            calculateDaysRemaining();
+        }
+
+        function loadState() {
+            const saved = localStorage.getItem('softkao-state');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                state = { ...state, ...parsed };
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem('softkao-state', JSON.stringify({
+                questions: state.questions,
+                wrongNotes: state.wrongNotes,
+                essayMaterials: state.essayMaterials,
+                studyPlans: state.studyPlans,
+                stats: state.stats,
+                trend: state.trend
+            }));
+        }
+
+        function initQuestions() {
+            state.questions = SAMPLE_QUESTIONS;
+        }
+
+        function initKnowledgeGrid() {
+            const grid = document.getElementById('knowledge-grid');
+            grid.innerHTML = KNOWLEDGE_AREAS.map(k => `
+                <div class="knowledge-card" data-id="${k.id}" style="border-top: 3px solid ${k.color}">
+                    <h3>${k.icon} ${k.name}</h3>
+                    <p>${k.desc}</p>
+                    <span class="badge">点击查看详情</span>
+                </div>
+            `).join('');
+
+            grid.querySelectorAll('.knowledge-card').forEach(card => {
+                card.addEventListener('click', () => showKnowledgeDetail(card.dataset.id));
+            });
+        }
+
+        function initITTO() {
+            const select = document.getElementById('itto-process');
+            const processes = Object.keys(ITTO_DATA);
+            select.innerHTML = '<option value="all">全部过程</option>' + 
+                processes.map(p => `<option value="${p}">${p}</option>`).join('');
+
+            renderITTO('all');
+        }
+
+        function initEssay() {
+            renderEssayList();
+        }
+
+        function initStats() {
+            updateStatsTable();
+            updateTrendChart();
+        }
+
+        // ==================== Event Listeners ====================
+        function setupEventListeners() {
+            // Tab navigation
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+            });
+
+            // Quiz controls
+            document.getElementById('btn-start-quiz').addEventListener('click', startQuiz);
+            document.getElementById('btn-random-quiz').addEventListener('click', randomQuiz);
+            document.getElementById('btn-prev').addEventListener('click', prevQuestion);
+            document.getElementById('btn-next').addEventListener('click', nextQuestion);
+            document.getElementById('btn-submit-quiz').addEventListener('click', submitAnswer);
+            document.getElementById('btn-add-wrong').addEventListener('click', addToWrongNotes);
+
+            // Quiz filters
+            document.getElementById('quiz-category').addEventListener('change', filterQuestions);
+            document.getElementById('quiz-knowledge-area').addEventListener('change', filterQuestions);
+            document.getElementById('quiz-difficulty').addEventListener('change', filterQuestions);
+
+            // ITTO filter
+            document.getElementById('itto-process').addEventListener('change', (e) => renderITTO(e.target.value));
+
+            // Calculator
+            document.getElementById('btn-calculate').addEventListener('click', calculateEVM);
+            document.getElementById('btn-calc-reset').addEventListener('click', resetCalc);
+            document.getElementById('btn-cpm').addEventListener('click', calculateCPM);
+
+            // Essay
+            document.getElementById('btn-add-essay').addEventListener('click', () => showModal('添加论文素材', renderEssayForm()));
+
+            // Wrong notes
+            document.getElementById('btn-export-wrong').addEventListener('click', exportWrongNotes);
+
+            // Plan
+            document.getElementById('btn-add-plan').addEventListener('click', () => showModal('添加复习任务', renderPlanForm()));
+
+            // Modal
+            document.getElementById('modal-close').addEventListener('click', closeModal);
+            document.getElementById('modal').addEventListener('click', (e) => {
+                if (e.target.id === 'modal') closeModal();
+            });
+        }
+
+        // ==================== Tab Navigation ====================
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelector(`.nav-tab[data-tab="${tabId}"]`).classList.add('active');
+            document.getElementById(`section-${tabId}`).classList.add('active');
+        }
+
+        // ==================== Quiz Functions ====================
+        function filterQuestions() {
+            const category = document.getElementById('quiz-category').value;
+            const knowledge = document.getElementById('quiz-knowledge-area').value;
+            const difficulty = document.getElementById('quiz-difficulty').value;
+
+            state.currentQuiz = state.questions.filter(q => {
+                if (category !== 'all' && q.category !== category) return false;
+                if (knowledge !== 'all' && q.knowledge !== knowledge) return false;
+                if (difficulty !== 'all' && q.difficulty !== difficulty) return false;
+                return true;
+            });
+
+            document.getElementById('quiz-container').innerHTML = `<p style="color: var(--text-light); text-align: center; padding: 2rem;">找到 ${state.currentQuiz.length} 道题目</p>`;
+        }
+
+        function startQuiz() {
+            filterQuestions();
+            if (state.currentQuiz.length === 0) {
+                showToast('没有找到符合条件的题目', 'error');
+                return;
+            }
+            state.currentIndex = 0;
+            state.answers = {};
+            renderQuestion();
+            document.getElementById('quiz-controls').classList.remove('hidden');
+        }
+
+        function randomQuiz() {
+            state.currentQuiz = [...state.questions].sort(() => Math.random() - 0.5).slice(0, 10);
+            state.currentIndex = 0;
+            state.answers = {};
+            renderQuestion();
+            document.getElementById('quiz-controls').classList.remove('hidden');
+        }
+
+        function renderQuestion() {
+            const q = state.currentQuiz[state.currentIndex];
+            const container = document.getElementById('quiz-container');
+            const answered = state.answers[state.currentIndex] !== undefined;
+
+            container.innerHTML = `
+                <div class="quiz-item">
+                    <div class="quiz-question">
+                        <span class="q-num">${state.currentIndex + 1}</span>
+                        【${q.category}】【${q.knowledge}】【${q.difficulty === 'easy' ? '基础' : q.difficulty === 'medium' ? '中等' : '困难'}】
+                        <br><br>${q.question}
+                    </div>
+                    <div class="quiz-options">
+                        ${q.options.map((opt, i) => `
+                            <div class="quiz-option ${answered ? (i === q.answer ? 'correct' : (i === state.answers[state.currentIndex] ? 'wrong' : '')) : ''}" data-index="${i}">
+                                ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="quiz-explanation ${answered ? 'show' : ''}">
+                        <strong>答案解析：</strong><br>${q.explanation}
+                    </div>
+                </div>
+            `;
+
+            if (!answered) {
+                container.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.addEventListener('click', () => selectOption(parseInt(opt.dataset.index)));
+                });
+            }
+
+            updateQuizControls();
+        }
+
+        function selectOption(index) {
+            state.answers[state.currentIndex] = index;
+            renderQuestion();
+        }
+
+        function submitAnswer() {
+            if (state.answers[state.currentIndex] === undefined) {
+                showToast('请先选择答案', 'error');
+                return;
+            }
+
+            const q = state.currentQuiz[state.currentIndex];
+            const isCorrect = state.answers[state.currentIndex] === q.answer;
+
+            // Update stats
+            state.stats.total++;
+            if (isCorrect) {
+                state.stats.correct++;
+            } else {
+                // Auto add to wrong notes
+                if (!state.wrongNotes.find(w => w.id === q.id)) {
+                    state.wrongNotes.push({ ...q, date: new Date().toISOString(), note: '' });
+                }
+            }
+
+            // Update by area stats
+            if (!state.stats.byArea[q.knowledge]) {
+                state.stats.byArea[q.knowledge] = { total: 0, correct: 0 };
+            }
+            state.stats.byArea[q.knowledge].total++;
+            if (isCorrect) {
+                state.stats.byArea[q.knowledge].correct++;
+            }
+
+            // Update trend
+            const today = new Date().toISOString().split('T')[0];
+            const trendItem = state.trend.find(t => t.date === today);
+            if (trendItem) {
+                trendItem.done++;
+                if (isCorrect) trendItem.correct++;
+            } else {
+                state.trend.push({ date: today, done: 1, correct: isCorrect ? 1 : 0 });
+            }
+
+            saveState();
+            updateStatsBar();
+            showToast(isCorrect ? '回答正确！' : '回答错误，已加入错题本', isCorrect ? 'success' : 'error');
+        }
+
+        function prevQuestion() {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIndex < state.currentQuiz.length - 1) {
+                state.currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        function updateQuizControls() {
+            document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+            document.getElementById('btn-next').disabled = state.currentIndex === state.currentQuiz.length - 1;
+        }
+
+        function addToWrongNotes() {
+            const q = state.currentQuiz[state.currentIndex];
+            if (state.wrongNotes.find(w => w.id === q.id)) {
+                showToast('该题已在错题本中', 'error');
+                return;
+            }
+            state.wrongNotes.push({ ...q, date: new Date().toISOString(), note: '' });
+            saveState();
+            showToast('已加入错题本', 'success');
+        }
+
+        // ==================== Knowledge Detail ====================
+        function showKnowledgeDetail(id) {
+            const knowledge = KNOWLEDGE_AREAS.find(k => k.id === id);
+            const detail = KNOWLEDGE_DETAILS[knowledge.name] || '<p>详细内容待补充</p>';
+            showModal(knowledge.name, `
+                <div class="knowledge-detail">
+                    ${detail}
+                </div>
+            `);
+        }
+
+        // ==================== ITTO Functions ====================
+        function renderITTO(filter) {
+            const container = document.getElementById('itto-container');
+            const data = filter === 'all' ? ITTO_DATA : { [filter]: ITTO_DATA[filter] };
+
+            container.innerHTML = Object.entries(data).map(([process, itto]) => `
+                <div class="card" style="margin-bottom: 1rem;">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">📋 ${process}</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                        <div>
+                            <h4 style="color: var(--success); margin-bottom: 0.5rem;">📥 输入 (Input)</h4>
+                            <div class="item-list">
+                                ${itto.inputs.map(item => `<div class="item-row"><span class="title">${item}</span></div>`).join('')}
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--warning); margin-bottom: 0.5rem;">🔧 工具与技术 (Tools)</h4>
+                            <div class="item-list">
+                                ${itto.tools.map(item => `<div class="item-row"><span class="title">${item}</span></div>`).join('')}
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--danger); margin-bottom: 0.5rem;">📤 输出 (Output)</h4>
+                            <div class="item-list">
+                                ${itto.outputs.map(item => `<div class="item-row"><span class="title">${item}</span></div>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== Calculator Functions ====================
+        function calculateEVM() {
+            const pv = parseFloat(document.getElementById('calc-pv').value);
+            const ev = parseFloat(document.getElementById('calc-ev').value);
+            const ac = parseFloat(document.getElementById('calc-ac').value);
+
+            if (isNaN(pv) || isNaN(ev) || isNaN(ac)) {
+                showToast('请输入完整的数值', 'error');
+                return;
+            }
+
+            const sv = ev - pv;
+            const spi = ev / pv;
+            const cv = ev - ac;
+            const cpi = ev / ac;
+
+            document.getElementById('calc-sv').textContent = sv.toFixed(2);
+            document.getElementById('calc-spi').textContent = spi.toFixed(2);
+            document.getElementById('calc-cv').textContent = cv.toFixed(2);
+            document.getElementById('calc-cpi').textContent = cpi.toFixed(2);
+
+            document.getElementById('calc-results').classList.remove('hidden');
+
+            // Color coding
+            document.getElementById('calc-sv').style.color = sv >= 0 ? 'var(--success)' : 'var(--danger)';
+            document.getElementById('calc-spi').style.color = spi >= 1 ? 'var(--success)' : 'var(--danger)';
+            document.getElementById('calc-cv').style.color = cv >= 0 ? 'var(--success)' : 'var(--danger)';
+            document.getElementById('calc-cpi').style.color = cpi >= 1 ? 'var(--success)' : 'var(--danger)';
+        }
+
+        function resetCalc() {
+            document.getElementById('calc-pv').value = '';
+            document.getElementById('calc-ev').value = '';
+            document.getElementById('calc-ac').value = '';
+            document.getElementById('calc-results').classList.add('hidden');
+        }
+
+        function calculateCPM() {
+            // Simplified CPM demonstration
+            const result = document.getElementById('cpm-results');
+            result.innerHTML = `
+                <h4>关键路径计算示例</h4>
+                <p><strong>假设项目网络图：</strong></p>
+                <p>A → B → D → F（总工期：3+5+4+2=14天）</p>
+                <p>A → C → E → F（总工期：3+2+3+2=10天）</p>
+                <p><strong>关键路径：</strong>A → B → D → F</p>
+                <p><strong>项目最短工期：</strong>14天</p>
+                <p style="margin-top: 1rem; color: var(--text-light); font-size: 0.9rem;">
+                    注意：以上为示例计算。实际项目需要根据真实活动依赖关系绘制网络图。
+                </p>
+            `;
+            result.classList.remove('hidden');
+        }
+
+        // ==================== Essay Functions ====================
+        function renderEssayList() {
+            const container = document.getElementById('essay-list');
+            const topics = ESSAY_TOPICS.map(t => `
+                <div class="essay-item" data-id="${t.id}">
+                    <h4>${t.title}</h4>
+                    <p>${t.key.join('、')}</p>
+                    <div class="meta">
+                        <span>出现次数：${t.times}次</span>
+                        <span>关键词：${t.key.join(' / ')}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            const materials = state.essayMaterials.length > 0 ? `
+                <h3 style="margin: 1rem 0;">我的素材</h3>
+                ${state.essayMaterials.map((m, i) => `
+                    <div class="essay-item" style="border-color: var(--primary);">
+                        <h4>${m.title}</h4>
+                        <p>${m.content.substring(0, 100)}...</p>
+                        <div class="meta">
+                            <span>${new Date(m.date).toLocaleDateString()}</span>
+                            <button class="btn btn-sm btn-danger" onclick="deleteEssay(${i})">删除</button>
+                        </div>
+                    </div>
+                `).join('')}
+            ` : '';
+
+            container.innerHTML = topics + materials;
+
+            container.querySelectorAll('.essay-item[data-id]').forEach(item => {
+                item.addEventListener('click', () => showEssayDetail(parseInt(item.dataset.id)));
+            });
+        }
+
+        function showEssayDetail(id) {
+            const topic = ESSAY_TOPICS.find(t => t.id === id);
+            showModal(topic.title, `
+                <h4>高频考察知识点</h4>
+                <ul>${topic.key.map(k => `<li>${k}</li>`).join('')}</ul>
+                <h4 style="margin-top: 1rem;">论文结构建议</h4>
+                <ol>
+                    <li><strong>摘要</strong>（约300字）：概述项目背景、个人角色、主要成果</li>
+                    <li><strong>正文</strong>（约2000字）：按题目要求展开论述，结合项目实践</li>
+                    <li><strong>总结</strong>（约300字）：经验教训、不足与改进</li>
+                </ol>
+                <h4 style="margin-top: 1rem;">写作要点</h4>
+                <ul>
+                    <li>避免空洞理论，突出"怎么做"</li>
+                    <li>结合真实项目经验</li>
+                    <li>使用专业术语</li>
+                    <li>逻辑清晰，层次分明</li>
+                </ul>
+            `);
+        }
+
+        function renderEssayForm() {
+            return `
+                <div class="form-group">
+                    <label class="form-label">素材标题</label>
+                    <input type="text" class="form-input" id="essay-title" placeholder="如：XXX项目风险管理实践">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">素材内容</label>
+                    <textarea class="form-textarea" id="essay-content" placeholder="记录你的项目经验、案例、具体做法..."></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1rem;">
+                    <button class="btn btn-outline" onclick="closeModal()">取消</button>
+                    <button class="btn btn-primary" onclick="saveEssay()">保存</button>
+                </div>
+            `;
+        }
+
+        function saveEssay() {
+            const title = document.getElementById('essay-title').value;
+            const content = document.getElementById('essay-content').value;
+
+            if (!title || !content) {
+                showToast('请填写完整信息', 'error');
+                return;
+            }
+
+            state.essayMaterials.push({
+                title,
+                content,
+                date: new Date().toISOString()
+            });
+            saveState();
+            renderEssayList();
+            closeModal();
+            showToast('素材保存成功', 'success');
+        }
+
+        function deleteEssay(index) {
+            state.essayMaterials.splice(index, 1);
+            saveState();
+            renderEssayList();
+            showToast('素材已删除', 'success');
+        }
+
+        // ==================== Wrong Notes Functions ====================
+        function renderWrongNotes() {
+            const container = document.getElementById('wrong-list');
+
+            if (state.wrongNotes.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-light); text-align: center; padding: 2rem;">暂无错题记录，继续加油！</p>';
+                return;
+            }
+
+            container.innerHTML = state.wrongNotes.map((w, i) => `
+                <div class="wrong-note">
+                    <div class="q">
+                        <span class="tag tag-knowledge">${w.knowledge}</span>
+                        <span class="tag">${w.category}</span>
+                        <br><br>${w.question}
+                    </div>
+                    <div class="a"><strong>正确答案：</strong>${w.options[w.answer]}</div>
+                    <div class="note">
+                        <strong>个人笔记：</strong>
+                        <textarea class="form-textarea" style="min-height: 60px; margin-top: 0.5rem;" 
+                            placeholder="记录你的理解误区..." 
+                            onchange="updateWrongNote(${i}, this.value)">${w.note || ''}</textarea>
+                    </div>
+                    <div style="margin-top: 0.5rem;">
+                        <button class="btn btn-sm btn-danger" onclick="removeWrongNote(${i})">移除</button>
+                        <button class="btn btn-sm btn-primary" onclick="reviewWrongNote(${i})">复习</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateWrongNote(index, note) {
+            state.wrongNotes[index].note = note;
+            saveState();
+        }
+
+        function removeWrongNote(index) {
+            state.wrongNotes.splice(index, 1);
+            saveState();
+            renderWrongNotes();
+            updateStatsBar();
+            showToast('已移除', 'success');
+        }
+
+        function reviewWrongNote(index) {
+            const w = state.wrongNotes[index];
+            showModal('错题复习', `
+                <div class="quiz-item">
+                    <div class="quiz-question">
+                        【${w.knowledge}】【${w.category}】<br><br>${w.question}
+                    </div>
+                    <div class="quiz-options">
+                        ${w.options.map((opt, i) => `
+                            <div class="quiz-option ${i === w.answer ? 'correct' : ''}">
+                                ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="quiz-explanation show">
+                        <strong>答案解析：</strong><br>${w.explanation}
+                    </div>
+                </div>
+                ${w.note ? `<div class="wrong-note" style="margin-top: 1rem;"><div class="note"><strong>个人笔记：</strong>${w.note}</div></div>` : ''}
+            `);
+        }
+
+        function exportWrongNotes() {
+            if (state.wrongNotes.length === 0) {
+                showToast('暂无错题可导出', 'error');
+                return;
+            }
+
+            const content = state.wrongNotes.map((w, i) => `
+${i + 1}. 【${w.knowledge}】${w.question}
+答案：${w.options[w.answer]}
+解析：${w.explanation}
+笔记：${w.note || ''}
+`).join('\n---\n');
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `软考错题本_${new Date().toISOString().split('T')[0]}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('导出成功', 'success');
+        }
+
+        // ==================== Plan Functions ====================
+        function renderPlans() {
+            const container = document.getElementById('plan-list');
+            const plans = state.studyPlans.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            if (plans.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-light); text-align: center; padding: 2rem;">暂无复习计划，添加一个吧！</p>';
+                return;
+            }
+
+            container.innerHTML = plans.map((p, i) => `
+                <div class="card" style="padding: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span class="tag ${p.completed ? 'tag-knowledge' : ''}">${p.date}</span>
+                            <strong style="margin-left: 0.5rem;">${p.title}</strong>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <button class="btn btn-sm ${p.completed ? 'btn-success' : 'btn-outline'}" onclick="togglePlan(${i})">
+                                ${p.completed ? '已完成' : '标记完成'}
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deletePlan(${i})">删除</button>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-light); font-size: 0.85rem; margin-top: 0.5rem;">${p.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderPlanForm() {
+            const today = new Date().toISOString().split('T')[0];
+            return `
+                <div class="form-group">
+                    <label class="form-label">计划日期</label>
+                    <input type="date" class="form-input" id="plan-date" value="${today}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">任务标题</label>
+                    <input type="text" class="form-input" id="plan-title" placeholder="如：完成范围管理章节">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">任务描述</label>
+                    <textarea class="form-textarea" id="plan-desc" placeholder="具体要学习的内容..."></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1rem;">
+                    <button class="btn btn-outline" onclick="closeModal()">取消</button>
+                    <button class="btn btn-primary" onclick="savePlan()">保存</button>
+                </div>
+            `;
+        }
+
+        function savePlan() {
+            const date = document.getElementById('plan-date').value;
+            const title = document.getElementById('plan-title').value;
+            const desc = document.getElementById('plan-desc').value;
+
+            if (!title) {
+                showToast('请填写任务标题', 'error');
+                return;
+            }
+
+            state.studyPlans.push({ date, title, desc, completed: false });
+            saveState();
+            renderPlans();
+            closeModal();
+            showToast('计划添加成功', 'success');
+        }
+
+        function togglePlan(index) {
+            state.studyPlans[index].completed = !state.studyPlans[index].completed;
+            saveState();
+            renderPlans();
+        }
+
+        function deletePlan(index) {
+            state.studyPlans.splice(index, 1);
+            saveState();
+            renderPlans();
+            showToast('计划已删除', 'success');
+        }
+
+        // ==================== Stats Functions ====================
+        function updateStatsBar() {
+            document.getElementById('stat-total').textContent = state.questions.length;
+            document.getElementById('stat-done').textContent = state.stats.total;
+            document.getElementById('stat-correct').textContent = state.stats.total > 0 
+                ? Math.round(state.stats.correct / state.stats.total * 100) + '%' 
+                : '0%';
+            document.getElementById('stat-wrong').textContent = state.wrongNotes.length;
+
+            const examDate = new Date('2026-05-24');
+            const today = new Date();
+            const days = Math.ceil((examDate - today) / (1000 * 60 * 60 * 24));
+            document.getElementById('stat-day').textContent = Math.max(0, days);
+        }
+
+        function updateStatsTable() {
+            const tbody = document.getElementById('stats-table');
+            tbody.innerHTML = KNOWLEDGE_AREAS.map(k => {
+                const stats = state.stats.byArea[k.name] || { total: 0, correct: 0 };
+                const rate = stats.total > 0 ? Math.round(stats.correct / stats.total * 100) : 0;
+                return `
+                    <tr>
+                        <td>${k.icon} ${k.name}</td>
+                        <td>${stats.total}</td>
+                        <td>${rate}%</td>
+                        <td>
+                            <div class="progress-bar"><div class="fill" style="width: ${rate}%"></div></div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateTrendChart() {
+            const container = document.getElementById('trend-chart');
+            const recent = state.trend.slice(-14);
+            
+            if (recent.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-light);">暂无练习记录</p>';
+                return;
+            }
+
+            const max = Math.max(...recent.map(r => r.done), 1);
+            container.innerHTML = recent.map(r => {
+                const height = (r.done / max) * 150;
+                const color = r.correct / r.done >= 0.7 ? 'var(--success)' : 'var(--warning)';
+                return `<div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                    <div style="width: 100%; background: ${color}; border-radius: 4px 4px 0 0; height: ${height}px;" title="完成${r.done}题，正确率${Math.round(r.correct/r.done*100)}%"></div>
+                    <span style="font-size: 0.6rem; color: var(--text-light); margin-top: 4px;">${r.date.slice(5)}</span>
+                </div>`;
+            }).join('');
+        }
+
+        function calculateDaysRemaining() {
+            const examDate = new Date('2026-05-24');
+            const today = new Date();
+            const days = Math.ceil((examDate - today) / (1000 * 60 * 60 * 24));
+            document.getElementById('days-remaining').textContent = Math.max(0, days);
+        }
+
+        // ==================== Modal Functions ====================
+        function showModal(title, content) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = content;
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        // ==================== Toast ====================
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ==================== Initialize Wrong Notes & Plans Views ====================
+        // Override render functions to include correct calls
+        const originalSwitchTab = switchTab;
+        switchTab = function(tabId) {
+            originalSwitchTab(tabId);
+            if (tabId === 'wrong') renderWrongNotes();
+            if (tabId === 'plan') renderPlans();
+            if (tabId === 'stats') {
+                updateStatsTable();
+                updateTrendChart();
+            }
+        };
+
+        // Initialize
+        init();
+    </script>
+</body>
+</html>
